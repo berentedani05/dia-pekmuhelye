@@ -51,6 +51,9 @@ label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
 label span{font-weight:400;color:var(--mute)}
 input,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;min-height:48px}
 textarea{min-height:76px;resize:vertical}
+/* iPhone (Safari): a dátummező különben kilóg a jobb szélen */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .field{margin-top:16px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sum{margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
