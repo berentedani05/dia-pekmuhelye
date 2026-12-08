@@ -86,10 +86,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;text-align:center;fo
     <div class="sum" id="sum"></div>
 
     <h2 style="margin-top:32px">Mikorra?</h2>
-    <div class="row" style="margin-top:0">
-      <div><label for="d">Átvétel napja</label><input type="date" id="d" required></div>
-      <div><label for="t">Időpont</label><input type="time" id="t" step="900" value="16:00" required></div>
-    </div>
+    <div style="max-width:340px"><label for="d">Átvétel napja</label><input type="date" id="d" required></div>
 
     <h2 style="margin-top:32px">Kinek?</h2>
     <div class="row" style="margin-top:0">
@@ -195,14 +192,13 @@ $('#f').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = t => { $('#msg').textContent = t; };
   const items = chosen();
-  const nev = $('#nev').value.trim(), tel = $('#tel').value.trim(), nap = $('#d').value, ido = $('#t').value;
+  const nev = $('#nev').value.trim(), tel = $('#tel').value.trim(), nap = $('#d').value;
   if (!items.length) return msg('Válassz legalább egy terméket.');
   if (!nap || nap < $('#d').min) return msg('Válassz egy későbbi átvételi napot.');
-  if (!ido) return msg('Adj meg átvételi időpontot.');
   if (nev.length < 2) return msg('Add meg a neved.');
   if (!/^[+0-9 ()\/-]{6,20}$/.test(tel)) return msg('A telefonszám nem tűnik helyesnek.');
   msg('');
-  const body = { nev, telefon: tel, nap, ido, megjegyzes: $('#n').value.trim(), website: $('#web').value, tetelek: items.map(p => ({ nev: p.nev, db: p.db })) };
+  const body = { nev, telefon: tel, nap, megjegyzes: $('#n').value.trim(), website: $('#web').value, tetelek: items.map(p => ({ nev: p.nev, db: p.db })) };
   try { localStorage.setItem('dia-vevo', JSON.stringify({ nev, tel })); } catch (x) {}
   const go = $('#go'); go.disabled = true; go.textContent = 'Küldés…';
   try {
@@ -216,7 +212,7 @@ $('#f').addEventListener('submit', async e => {
     if (!res.ok) throw new Error(res.hiba || 'A rendelést nem sikerült elküldeni.');
     $('#oid').textContent = res.id;
     $('#osum').innerHTML = items.map(p => `<li>${esc(p.db)} × ${esc(p.nev)}</li>`).join('') + `<li><b>Összesen: ${esc(totalTxt(items))}</b></li>`;
-    $('#owhen').textContent = 'Átvétel: ' + fmtDay(nap) + ', ' + ido;
+    $('#owhen').textContent = 'Átvétel: ' + fmtDay(nap);
     $('#f').hidden = true; $('#status').hidden = true; $('#done').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {

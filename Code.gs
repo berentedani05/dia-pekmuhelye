@@ -124,8 +124,9 @@ function rendelesFelvetele(d) {
   const ma = new Date(); ma.setHours(0, 0, 0, 0);
   const legkorabbi = new Date(ma); legkorabbi.setDate(ma.getDate() + b.minNap);
   if (nap < legkorabbi) throw new Error('Erre a napra már nem tudunk rendelést vállalni.');
+  // Az időpont nem kötelező (a weboldal jelenleg csak napot kér).
   const ido = String(d.ido || '');
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(ido)) throw new Error('Adj meg átvételi időpontot.');
+  if (ido && !/^([01]\d|2[0-3]):[0-5]\d$/.test(ido)) throw new Error('Az időpont nem tűnik helyesnek.');
 
   // Gyors ismétlődés ellen: egy telefonszámról óránként legfeljebb 5 rendelés.
   const cache = CacheService.getScriptCache();
@@ -150,7 +151,7 @@ function rendelesFelvetele(d) {
   const id = 'R' + Utilities.getUuid().replace(/-/g, '').slice(0, 5).toUpperCase();
   const ss = SpreadsheetApp.getActive();
   const r = ss.getSheetByName(LAP.rendelesek);
-  r.appendRow([new Date(), id, szoveg(nev), "'" + tel, nap, "'" + ido,
+  r.appendRow([new Date(), id, szoveg(nev), "'" + tel, nap, ido ? "'" + ido : '',
     tetelek.map(t => t.db + ' × ' + t.nev).join(', '),
     osszeg + (arazatlan ? ' + árazatlan' : ''), szoveg(megj), 'Új']);
 
@@ -171,14 +172,14 @@ function ertesites(cimek, o) {
   const napSz = Utilities.formatDate(o.nap, TZ, 'yyyy.MM.dd');
   const sorok = [
     'Új rendelés érkezett (' + o.id + ')', '',
-    'Név: ' + o.nev, 'Telefon: ' + o.tel, 'Átvétel: ' + napSz + ' ' + o.ido, '',
+    'Név: ' + o.nev, 'Telefon: ' + o.tel, 'Átvétel: ' + napSz + (o.ido ? ' ' + o.ido : ''), '',
     ...o.tetelek.map(t => '  ' + t.db + ' × ' + t.nev),
     '', 'Összeg: ' + o.osszeg + ' Ft' + (o.arazatlan ? ' + árazatlan tétel' : ''),
   ];
   if (o.megj) sorok.push('Megjegyzés: ' + o.megj);
   sorok.push('', 'Táblázat: ' + SpreadsheetApp.getActive().getUrl());
   try {
-    MailApp.sendEmail(cimek, 'Új rendelés: ' + o.nev + ' – ' + napSz + ' ' + o.ido, sorok.join('\n'));
+    MailApp.sendEmail(cimek, 'Új rendelés: ' + o.nev + ' – ' + napSz + (o.ido ? ' ' + o.ido : ''), sorok.join('\n'));
   } catch (err) { console.warn('E-mail küldése nem sikerült: ' + err); }
 }
 
