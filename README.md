@@ -21,6 +21,7 @@
 | Termékek | Név, ár, elérhető-e (IGEN/NEM), rövid leírás. Ezt látja a weboldal. |
 | Rendelések | Minden beérkezett rendelés. Az **Állapot** oszlop: Új / Elkészült / Átadva / Lemondva. |
 | Tételek | Rendelésenként a termékek soronként (ebből készül a sütési lista). |
+| Szünnapok | Napok vagy időszakok, amikorra nem lehet rendelni: Első nap, Utolsó nap (ha egy nap, üresen hagyható), Megjegyzés (a vevők is látják). Az oldal figyelmeztet, a rendelésfogadó elutasítja. |
 | Beállítások | Értesítési e-mail, legkorábbi átvétel (hány nap múlva), rendelésfogadás be/ki. |
 | Sütési lista | Fent 5 hetes naptár (ezen a héten kezdve): naponta a rendelések névvel, alul összesített darabszám. Alatta (A14-től) összesítő lista a közelgő napokról. A lemondottak nem számítanak bele. |
 
