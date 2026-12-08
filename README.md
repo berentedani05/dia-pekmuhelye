@@ -22,7 +22,7 @@
 | Rendelések | Minden beérkezett rendelés. Az **Állapot** oszlop: Új / Elkészült / Átadva / Lemondva. |
 | Tételek | Rendelésenként a termékek soronként (ebből készül a sütési lista). |
 | Beállítások | Értesítési e-mail, legkorábbi átvétel (hány nap múlva), rendelésfogadás be/ki. |
-| Sütési lista | Fent 5 hetes naptár (ezen a héten kezdve): naponta mit kell sütni és ki mit rendelt. Alatta (A14-től) összesítő lista a közelgő napokról. A lemondottak nem számítanak bele. |
+| Sütési lista | Fent 5 hetes naptár (ezen a héten kezdve): naponta a rendelések névvel, alul összesített darabszám. Alatta (A14-től) összesítő lista a közelgő napokról. A lemondottak nem számítanak bele. |
 
 A képletek a táblázatban vannak, mert a magyar területi beállítás miatt a szkriptből beírt képletek hibásak lennének:
 
@@ -36,4 +36,4 @@ A képletek a táblázatban vannak, mert a magyar területi beállítás miatt a
 - A1:G1: a hét napjai. A2: `=TODAY()-WEEKDAY(TODAY();2)+1`, B2…G2: `=A2+1` stb.; A4: `=G2+1` (a következő hetek ugyanígy).
 - A páros sorok a dátumok, alattuk (3., 5., 7., 9., 11. sor) a napi tartalom. A3 képlete (jobbra és lefelé másolható):
 
-`=LET(d;A2;q;IFERROR(QUERY(FILTER('Tételek'!$C$2:$D;'Tételek'!$B$2:$B=d;'Tételek'!$E$2:$E<>"Lemondva");"select Col1, sum(Col2) group by Col1 label sum(Col2) ''";0);"");o;IFERROR(FILTER('Rendelések'!$C$2:$C&": "&'Rendelések'!$G$2:$G;'Rendelések'!$E$2:$E=d;'Rendelések'!$J$2:$J<>"Lemondva");"");IF(INDEX(q;1;1)="";"";"SÜTNI:"&CHAR(10)&TEXTJOIN(CHAR(10);TRUE;ARRAYFORMULA(INDEX(q;;2)&" × "&INDEX(q;;1)))&CHAR(10)&CHAR(10)&"RENDELÉSEK:"&CHAR(10)&TEXTJOIN(CHAR(10);TRUE;o)))`
+`=LET(d;A2;q;IFERROR(QUERY(FILTER('Tételek'!$C$2:$D;'Tételek'!$B$2:$B=d;'Tételek'!$E$2:$E<>"Lemondva");"select Col1, sum(Col2) group by Col1 label sum(Col2) ''";0);"");o;IFERROR(FILTER('Rendelések'!$C$2:$C&": "&'Rendelések'!$G$2:$G;'Rendelések'!$E$2:$E=d;'Rendelések'!$J$2:$J<>"Lemondva");"");IF(INDEX(q;1;1)="";"";TEXTJOIN(CHAR(10);TRUE;o)&CHAR(10)&CHAR(10)&"Összesen:"&CHAR(10)&TEXTJOIN(CHAR(10);TRUE;ARRAYFORMULA(INDEX(q;;2)&" × "&INDEX(q;;1)))))`
