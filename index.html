@@ -61,6 +61,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .sum:empty{display:none}
 .go{margin-top:22px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--crust);color:#fff5e6;font-weight:700;font-size:18px;font-family:Fredoka,sans-serif}
 .go:disabled{opacity:.55;cursor:default}
+.zart{margin:8px 0 0;font-weight:700;color:var(--warn)}
+.zlist{margin:8px 0 0;font-size:14px}
 .msg{min-height:24px;margin-top:10px;font-weight:600;color:var(--warn)}
 .done{text-align:center;padding:24px 8px}
 .done h2{font-size:32px;color:var(--ok)}
@@ -117,6 +119,8 @@ footer{text-shadow:0 1px 0 rgba(255,240,220,.5)}
 
     <h2 style="margin-top:32px">Mikorra?</h2>
     <div style="max-width:340px"><label for="d">Átvétel napja</label><input type="date" id="d" required></div>
+    <p class="zart" id="dz" role="status" hidden></p>
+    <p class="mut zlist" id="zl" hidden></p>
 
     <h2 style="margin-top:32px">Kinek?</h2>
     <div class="row" style="margin-top:0">
@@ -163,6 +167,9 @@ const ft = n => Number(n).toLocaleString('hu-HU') + ' Ft';
 const hasAr = v => typeof v === 'number' && isFinite(v) && v >= 0;
 
 let products = [];
+let zart = {};
+const zartTxt = d => 'Erre a napra nem fogadunk rendelést' + (zart[d] ? ' (' + zart[d] + ')' : '') + '. Válassz másik napot.';
+function checkDay() { const d = $('#d').value, z = d in zart; $('#dz').textContent = z ? zartTxt(d) : ''; $('#dz').hidden = !z; }
 const qty = {};
 const status = t => { const s = $('#status'); s.textContent = t || ''; s.hidden = !t; };
 
@@ -199,7 +206,16 @@ try { const m = JSON.parse(localStorage.getItem('dia-vevo') || '{}'); if (m.nev)
 function setup(data) {
   products = (data.termekek || []).filter(p => p && p.nev);
   const min = plus(Number(data.minNap) || 0);
-  $('#d').min = min; if (!$('#d').value || $('#d').value < min) $('#d').value = min;
+  zart = {}; for (const z of (data.zart || [])) if (z && z.nap) zart[z.nap] = z.ok || '';
+  $('#d').min = min;
+  if (!$('#d').value || $('#d').value < min || $('#d').value in zart) {
+    let d = min; for (let i = 0; i < 400 && d in zart; i++) { const [y, m, n] = d.split('-').map(Number); d = ymd(new Date(y, m - 1, n + 1)); }
+    $('#d').value = d;
+  }
+  const kov = Object.keys(zart).filter(d => d >= min).slice(0, 8);
+  $('#zl').textContent = kov.length ? 'Nem rendelhető napok: ' + kov.map(d => fmtDay(d).replace(/, .*/, '')).join(', ') + (Object.keys(zart).length > kov.length ? ' …' : '') : '';
+  $('#zl').hidden = !kov.length;
+  checkDay();
   if (data.nyitva === false) { status('Jelenleg nem fogadunk rendelést. Nézz vissza később!'); return; }
   status(API ? '' : 'Bemutató mód: a rendelések még nincsenek bekötve.');
   $('#f').hidden = false;
@@ -225,6 +241,7 @@ $('#f').addEventListener('submit', async e => {
   const nev = $('#nev').value.trim(), tel = $('#tel').value.trim(), nap = $('#d').value;
   if (!items.length) return msg('Válassz legalább egy terméket.');
   if (!nap || nap < $('#d').min) return msg('Válassz egy későbbi átvételi napot.');
+  if (nap in zart) return msg(zartTxt(nap));
   if (nev.length < 2) return msg('Add meg a neved.');
   if (!/^[+0-9 ()\/-]{6,20}$/.test(tel)) return msg('A telefonszám nem tűnik helyesnek.');
   msg('');
@@ -256,6 +273,9 @@ $('#again').addEventListener('click', () => {
   for (const k in qty) qty[k] = 0; $('#n').value = '';
   $('#done').hidden = true; $('#f').hidden = false; renderProds(); load();
 });
+
+$('#d').addEventListener('change', checkDay);
+$('#d').addEventListener('input', checkDay);
 
 load();
 }

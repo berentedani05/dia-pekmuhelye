@@ -16,6 +16,7 @@ const LAP = {
   tetelek: 'Tételek',
   beallitasok: 'Beállítások',
   sutes: 'Sütési lista',
+  szunnapok: 'Szünnapok',
 };
 const ALLAPOTOK = ['Új', 'Elkészült', 'Átadva', 'Lemondva'];
 const TZ = 'Europe/Budapest';
@@ -55,6 +56,9 @@ function setup() {
   const te = lap(LAP.tetelek, ['Azonosító', 'Átvétel napja', 'Termék', 'Darab', 'Állapot']);
   te.getRange('B2:B20000').setNumberFormat('yyyy.mm.dd');
 
+  const z = lap(LAP.szunnapok, ['Első nap', 'Utolsó nap (ha több nap)', 'Megjegyzés (a vevők is látják)']);
+  z.getRange('A2:B500').setNumberFormat('yyyy.mm.dd (dddd)');
+
   const b = lap(LAP.beallitasok, ['Beállítás', 'Érték']);
   if (b.getLastRow() === 1) {
     b.getRange(2, 1, 3, 2).setValues([
@@ -69,9 +73,7 @@ function setup() {
   // mert a magyar területi beállítás mellett a szkriptből beírt képlet hibás lesz:
   //   Sütési lista!A1: =IFERROR(QUERY(FILTER('Tételek'!B2:D;'Tételek'!B2:B>=TODAY();'Tételek'!E2:E<>"Lemondva");"select Col1, Col2, sum(Col3) group by Col1, Col2 order by Col1, Col2 label Col1 'Nap', Col2 'Termék', sum(Col3) 'Darab'";0);"Nincs közelgő rendelés")
   //   Tételek!E2:       =ARRAYFORMULA(IF(A2:A="";"";IFERROR(VLOOKUP(A2:A;'Rendelések'!B:J;9;0);"")))
-  const s = lap(LAP.sutes, null);
-  s.getRange('A:A').setNumberFormat('yyyy.mm.dd (dddd)');
-  s.setColumnWidth(1, 190); s.setColumnWidth(2, 240);
+  lap(LAP.sutes, null); // a naptárat és az összesítőt lásd a README-ben
 
   const lap1 = ss.getSheetByName('Munkalap1') || ss.getSheetByName('Sheet1');
   if (lap1 && lap1.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(lap1);
@@ -104,6 +106,7 @@ function nyilvanosAdatok() {
   return {
     termekek: termekek().filter(p => p.elerheto).map(p => ({ nev: p.nev, ar: p.ar, leiras: p.leiras })),
     minNap: b.minNap,
+    zart: szunnapok(),
     nyitva: b.nyitva,
   };
 }
@@ -124,6 +127,8 @@ function rendelesFelvetele(d) {
   const ma = new Date(); ma.setHours(0, 0, 0, 0);
   const legkorabbi = new Date(ma); legkorabbi.setDate(ma.getDate() + b.minNap);
   if (nap < legkorabbi) throw new Error('Erre a napra már nem tudunk rendelést vállalni.');
+  const zart = szunnapok().find(z => z.nap === m[0]);
+  if (zart) throw new Error('Erre a napra nem fogadunk rendelést' + (zart.ok ? ' (' + zart.ok + ')' : '') + '. Válassz másik napot.');
   // Az időpont nem kötelező (a weboldal jelenleg csak napot kér).
   const ido = String(d.ido || '');
   if (ido && !/^([01]\d|2[0-3]):[0-5]\d$/.test(ido)) throw new Error('Az időpont nem tűnik helyesnek.');
@@ -199,6 +204,25 @@ function termekek() {
         leiras: String(r[3] || '').trim(),
       };
     });
+}
+
+// A Szünnapok lapon megadott napok (egy nap vagy időszak), a mai naptól kezdve, 'yyyy-MM-dd' formában.
+function szunnapok() {
+  const s = SpreadsheetApp.getActive().getSheetByName(LAP.szunnapok);
+  if (!s || s.getLastRow() < 2) return [];
+  const ma = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  const napok = {};
+  s.getRange(2, 1, s.getLastRow() - 1, 3).getValues().forEach(r => {
+    if (!(r[0] instanceof Date)) return;
+    const vege = r[1] instanceof Date && r[1] >= r[0] ? r[1] : r[0];
+    const ok = String(r[2] || '').trim().slice(0, 80);
+    const d = new Date(r[0]);
+    for (let i = 0; i < 400 && d <= vege; i++, d.setDate(d.getDate() + 1)) {
+      const k = Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+      if (k >= ma) napok[k] = ok;
+    }
+  });
+  return Object.keys(napok).sort().map(k => ({ nap: k, ok: napok[k] }));
 }
 
 function beallitasok() {
