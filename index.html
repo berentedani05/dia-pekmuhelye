@@ -222,16 +222,27 @@ function setup(data) {
   renderProds();
 }
 
+// A Google rendelésfogadó néha lassan „ébred” vagy egy-egy kérésre hibát ad, ezért többször próbálkozunk.
 async function load() {
   if (!API) { setup(DEMO); return; }
-  try {
-    const r = await fetch(API, { cache: 'no-store' });
-    const data = await r.json();
-    if (!data.ok) throw new Error();
-    setup(data);
-  } catch (e) {
-    status('A kínálatot most nem sikerült betölteni. Frissítsd az oldalt egy kicsit később.');
+  const waits = [0, 1500, 3000, 6000];
+  for (let i = 0; i < waits.length; i++) {
+    if (waits[i]) { status('Kínálat betöltése… (' + (i + 1) + '. próbálkozás)'); await new Promise(r => setTimeout(r, waits[i])); }
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(API, { cache: 'no-store', signal: ctl.signal });
+      clearTimeout(t);
+      const data = await r.json();
+      if (!data.ok) throw new Error();
+      setup(data);
+      return;
+    } catch (e) {}
   }
+  const s = $('#status');
+  s.textContent = 'A kínálatot most nem sikerült betölteni. ';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'again'; b.style.marginTop = '0'; b.textContent = 'Újrapróbálom';
+  b.addEventListener('click', () => { status('Kínálat betöltése…'); load(); });
+  s.appendChild(b); s.hidden = false;
 }
 
 $('#f').addEventListener('submit', async e => {
