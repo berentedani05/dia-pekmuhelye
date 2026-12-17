@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Sütőprogram-tervező</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+@font-face{font-family:D7;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110d);--ink:light-dark(#1e1510,#f7efe6);--dim:light-dark(#67574b,#bcab9c);--gold:light-dark(#f5bc3d,#5c3c08);--line:light-dark(#dccfc2,#46382d);--field:light-dark(#fff,#241b15);--hot:light-dark(#c9251a,#ff6a55);--steam:light-dark(#2277ad,#6dbdf0);--fan:light-dark(#6b4fa3,#b9a0f0);--flap:light-dark(#a86400,#f5bc3d);--tint:light-dark(#fff3d6,#2b2015)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.2}h3{font-size:17px}
+.band{padding:24px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button,input,select{font:inherit;color:inherit;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);padding:6px 12px}
+button{cursor:pointer;font-weight:500}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select{width:100%}label{display:block;font-size:14px;color:var(--dim)}.dim{color:var(--dim);font-size:14px}
+svg{display:block;width:100%}svg text{font-family:Rubik,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--gold)}h1{font-size:clamp(32px,5vw,46px);line-height:1.05}
+header .in{display:grid;gap:14px}header label{color:inherit}header input,header select,header button{border-color:transparent}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{flex:1 1 auto}
+</style>
+<header class="band"><div class="in"><h1>Sütőprogram-tervező</h1>
+<div class="bar"><label>Kiinduló program<select id="preset"></select></label><label>Program neve<input id="name" maxlength="60" autocomplete="off"></label>
+<div class="btns"><button id="save">Mentés</button><button id="del">Törlés</button><button id="undo">Visszavonás</button></div></div>
+<p id="msg" role="status" style="font-size:14px;min-height:21px">A mentett programok csak ebben a böngészőben maradnak meg.</p></div></header>
+<style>
+#work{display:grid;gap:28px}.view{display:grid;gap:16px;align-content:start}
+@media(min-width:900px){#work{grid-template-columns:minmax(0,1fr) 400px}.view{position:sticky;top:12px;align-self:start}}
+.now{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:center}
+.now dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}.now dt{color:var(--dim)}.now dd{margin:0;font-weight:500}
+#clock{font-size:26px;font-weight:700;line-height:1.2}
+.play{display:flex;gap:12px;align-items:center}input[type=range]{padding:0;border:0;background:none;accent-color:var(--hot);flex:1}
+@media(max-width:420px){.now{grid-template-columns:120px minmax(0,1fr);gap:12px}.now dl{font-size:14px;gap:2px 8px}}
+</style>
+<main><section class="band"><div class="in" id="work">
+<div class="view">
+<div class="now"><svg id="oven" viewBox="0 0 200 160" role="img" aria-label="A sütő állapota a kiválasztott pillanatban"></svg>
+<div><p id="clock"></p><dl><dt>Hőfok</dt><dd id="n-temp"></dd><dt>Gőz</dt><dd id="n-steam"></dd><dt>Ventilátor</dt><dd id="n-fan"></dd><dt>Csappantyú</dt><dd id="n-flap"></dd></dl></div></div>
+<div class="play"><button id="play">Lejátszás</button><input type="range" id="seek" min="0" step="1" value="0" aria-label="Időpont a sütésben"></div>
+<svg id="main" role="img" aria-label="A teljes sütés lefutása"></svg>
+<div id="zoomBox"><h3 id="zoomT"></h3><svg id="zoom" role="img" aria-label="Az eleje nagyítva"></svg></div>
+<p class="dim">Az ábra a beállított hőfokot mutatja. A valódi ettől eltér, főleg bepakolás és gőz után.</p>
+</div>
+<style>
+form{display:grid;gap:22px;align-content:start}fieldset{border:0;border-top:3px solid var(--c,var(--ink));margin:0;padding:12px 0 0;display:grid;gap:8px}legend{float:left;font-weight:700;font-size:18px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:end}.row button{padding:0;font-size:20px}.row.bad input{border-color:var(--hot)}
+.row .end{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:36px}.end input{width:20px;min-height:20px;accent-color:var(--hot)}
+</style>
+<form id="form" autocomplete="off">
+<fieldset><legend>Alapok</legend><div class="two"><label>Sütési idő (perc)<input type="number" id="time" min="1" max="250" inputmode="numeric"></label><label>Indítási hőfok (°C)<input type="number" id="pre" min="10" max="270" inputmode="numeric"></label></div>
+<label>Mennyire van tele a sütő?<select id="load"><option value="3">Tele (3 zsemle)</option><option value="2">Kétharmad (2 zsemle)</option><option value="1">Egyharmad (1 zsemle)</option></select></label><p class="dim" id="loadT"></p></fieldset>
+<fieldset style="--c:var(--hot)"><legend>Hőfok</legend><div id="r-temp"></div><button type="button" data-add="temp">Új hőfok</button></fieldset>
+<fieldset style="--c:var(--steam)"><legend>Gőz</legend><div id="r-steam"></div><button type="button" data-add="steam">Új gőzlöket</button></fieldset>
+<fieldset style="--c:var(--fan)"><legend>Ventilátorszünet</legend><div id="r-fan"></div><button type="button" data-add="fan">Új szünet</button></fieldset>
+<fieldset style="--c:var(--flap)"><legend>Csappantyú nyitva</legend><div id="r-flap"></div><button type="button" data-add="flap">Új nyitás</button></fieldset>
+</form></div></section>
+<style>
+#out{background:var(--tint)}#out .in{display:grid;gap:16px}.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+#err,#tip{margin:0;padding:12px 16px 12px 32px;border-radius:8px;background:var(--field)}#err{border:2px solid var(--hot)}#err:empty,#tip:empty{display:none}
+table{width:100%;border-collapse:collapse}th{text-align:start;font-size:14px;font-weight:500;color:var(--dim);padding:6px}td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:top}
+td small{display:block;font-size:14px;line-height:1.35;margin-top:5px}.led{display:inline-block;font:20px/1 D7,monospace;background:#1a0b09;color:#ff4a36;padding:8px 9px;border-radius:5px;white-space:nowrap}
+td input{width:24px;min-height:24px;accent-color:var(--hot);margin:5px 0 0}tr.done{opacity:.5}tr.off small{color:var(--dim)}tr.wrong{outline:2px solid var(--hot)}
+@media(max-width:500px){.led{font-size:15px;padding:7px 6px}td,th{padding-inline:4px}td small{font-size:13px}}
+ol{margin:0;padding-left:22px;max-width:70ch;display:grid;gap:6px}
+</style>
+<section class="band" id="out"><div class="in"><div class="top"><h2>Ezt állítsd be a sütőn</h2><div class="btns"><button id="copy">Értékek másolása</button><button id="clear">Pipák törlése</button></div></div>
+<ul id="err" role="alert"></ul><ul id="tip"></ul>
+<table><thead><tr><th><span>Kész</span></th><th>Kijelző</th><th>Első érték</th><th>Második érték</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="dim">A kijelzőn mindig a tele sütő értékeit kell beírni, a kisebb töltetnél a sütő maga csökkent.</p></div></section>
+<section class="band"><div class="in" style="display:grid;gap:14px"><h2>Így írd be</h2><ol>
+<li>Írd fel a program régi értékeit. A sütő legyen bekapcsolva, de ne fusson program.</li><li>A nyilakkal válaszd ki a programot, majd tartsd nyomva az OK-t kb. 10 mp-ig, amíg „Pro” jelenik meg. Az „Edit” feliratnál még ne engedd el.</li><li>A nyilakkal keresd meg a bP számot, és nyomj röviden OK-t. Állítsd be az első értéket.</li><li>Megint OK, állítsd be a második értéket. Megint OK, és visszaértél a bP számhoz.</li><li>Ha minden sor kész, tartsd nyomva az OK-t kb. 3 mp-ig. A „PEnd” jelzi, hogy mentett.</li></ol>
+<p><strong>Ha 60 mp-ig nem nyomsz gombot, a sütő mentés nélkül kilép.</strong> Ha elrontottál valamit, a BE/KI gombbal te is kiléphetsz mentés nélkül.</p>
+<p class="dim">Forrás: DEBAG DiLa kézikönyv, 42–46. oldal és a J függelék. A kovászos kenyér kiinduló javaslat, próbasütéssel kell finomítani.</p></div></section></main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='dila-programok-v1',copyOf=o=>JSON.parse(JSON.stringify(o));
+const K={temp:{max:3,code:21,a:'Mikortól (perc)',b:'Hány °C',n:'hőfok'},steam:{max:9,code:31,a:'Mikor (mp)',b:'Hossza (mp)',n:'gőzlöket'},fan:{max:2,code:41,a:'Mikortól (mp)',b:'Hossza (mp)',n:'ventilátorszünet'},flap:{max:2,code:51,a:'Mikortól (perc)',b:'Hossza (perc)',n:'csappantyúnyitás'}};
+const fac=(name,time,pre,t,st,fan,fl)=>({name,time,pre,load:3,temp:[[1,t]],steam:[3,10,20,30].slice(0,st).map(s=>[s,1]),fan:fan?[[fan,30]]:[],flap:[[fl,3,true]]});
+const P=[{name:'Kovászos kenyér',time:40,pre:230,load:3,temp:[[1,210],[20,190]],steam:[[3,2],[15,2],[30,2],[45,2]],fan:[[48,30]],flap:[[20,20,true]]},
+fac('Vágott zsemle',18,200,190,4,32,15),fac('Császárzsemle, félig sütött',8,200,190,2,12,5),fac('Baguette, félig sütött',11,195,185,2,12,8),fac('Kenyér, félig sütött',20,190,180,2,12,17),fac('Perec, mélyhűtött',16,200,190,0,0,13),fac('Töltött leveles',21,190,180,1,6,18),fac('Rongyostészta',21,190,180,3,22,18),fac('Pizza',16,195,185,0,0,13),fac('Kalács',15,190,180,0,0,12)];
+let own=[];try{own=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+let S=copyOf(P[0]),sel='p0',ticks={},T=0,hist=[],playing=0,errs=[];
+const cut=()=>({3:[0,0],2:[10,.1],1:[15,.2]})[S.load];
+const num=v=>v===''?null:Number(v),hu=n=>String(n).replace('.',','),pad=n=>String(n).padStart(3,'0');
+const len=r=>r[2]?S.time-r[0]:r[1];
+const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+
+function check(){
+ const E=[],bad=(k,i,m)=>E.push([k,i,m]),int=Number.isInteger;
+ if(!int(S.time)||S.time<1||S.time>250)bad('base',0,'A sütési idő 1 és 250 perc közötti egész szám legyen.');
+ if(!int(S.pre)||S.pre<10||S.pre>270)bad('base',0,'Az indítási hőfok 10 és 270 °C között legyen.');
+ for(const k in K){const u=k==='temp'||k==='flap'?1:60,lim=S.time*u;
+  S[k].forEach((r,i)=>{const n=`${i+1}. ${K[k].n}: `,p=S[k][i-1],l=k==='temp'?0:len(r);
+   if(!int(r[0])||r[0]<0||r[0]>999)return bad(k,i,n+'a kezdés 0 és 999 közötti egész szám legyen.');
+   if(r[0]>=lim)return bad(k,i,n+'a sütés vége után kezdődne.');
+   if(k==='temp'){if(!int(r[1])||r[1]<10||r[1]>270)bad(k,i,n+'10 és 270 °C közötti egész szám legyen.');if(p&&r[0]<=p[0])bad(k,i,n+'később kell kezdődnie, mint az előzőnek.');return}
+   if(k==='steam'){if(!(l>=.1&&l<=20)||Math.abs(l*10-Math.round(l*10))>1e-6)return bad(k,i,n+'a hossza 0,1 és 20 mp között legyen, tizedenként.')}
+   else if(!int(l)||l<1||l>999)return bad(k,i,n+'a hossza legalább 1, egész szám legyen.');
+   if(r[0]+l>lim)bad(k,i,n+'túlnyúlik a sütés végén.');
+   if(p&&r[0]<p[0]+len(p))bad(k,i,n+'egybeesik az előzővel, vagy előtte van.');
+  })}
+ return E}
+function tips(){
+ const o=[],st=S.steam,last=st.at(-1),sum=st.reduce((a,r)=>a+r[1],0);
+ if(!S.temp.length)o.push('Nincs külön sütési hőfok, így várhatóan végig az indítási hőfokon süt.');
+ if(last&&S.fan.length&&S.fan[0][0]<last[0]+last[1])o.push('A ventilátor már a gőzlöketek közben megáll. Általában az utolsó löket után érdemes.');
+ if(st.some(r=>S.flap.some(f=>r[0]<(f[0]+len(f))*60&&r[0]+r[1]>f[0]*60)))o.push('Gőz közben nyitva van a csappantyú, így a pára rögtön kimegy.');
+ if(sum>15)o.push(`Összesen ${hu(+sum.toFixed(1))} mp gőz. Ez sok víz, erősen visszahűtheti a sütőt.`);
+ if(!S.flap.length)o.push('A csappantyú végig zárva marad, ettől puhább lehet a héj.');
+ return o}
+function table(){
+ const R=[['bP.10','Sütési idő és indítási hőfok',String(S.time),`${S.time} perc`,S.pre+'C',`${S.pre} °C`,'base',0]];
+ for(const k in K){S[k].forEach((r,i)=>{const c='bP.'+(K[k].code+i),n=`${i+1}. ${K[k].n}`,b='b.'+pad(r[0]),m=k==='temp'||k==='flap',l=len(r);
+   R.push([c,n,b,m?`${r[0]}. perctől`:`${r[0]}. mp-től`,k==='temp'?r[1]+'C':'d.'+pad(k==='steam'?Math.round(l*10):l),k==='temp'?`${r[1]} °C`:`${hu(l)} ${m?'percig':'mp-ig'}`,k,i])});
+  if(S[k].length<K[k].max)R.push(['bP.'+(K[k].code+S[k].length),`${S[k].length+1}. ${K[k].n}`,'b.---','kikapcsolva','','',k,-1])}
+ R.push(['bP.99','Alap mód letiltása','YES','igen, így nem írható felül véletlenül','','','',-1]);return R}
+
+const tempAt=t=>{let v=S.pre;for(const r of S.temp)if(t>=r[0]*60)v=r[1];return v-cut()[0]};
+const inside=(k,t,u)=>S[k].some(r=>t>=r[0]*u&&t<r[0]*u+(k==='steam'?Math.max(.1,len(r)-cut()[1]):len(r))*u);
+const win=()=>{const e=Math.max(0,...S.steam.map(r=>r[0]+r[1]),...S.fan.map(r=>r[0]+r[1]));return e?Math.min(S.time*60,Math.ceil((e+8)/30)*30):0};
+const tx=(x,y,s,a='start',f='var(--ink)',z=13,w=400)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${f}" font-size="${z}" font-weight="${w}">${s}</text>`;
+const step=(total,px,list)=>list.find(s=>s/total*px>=62)||list.at(-1);
+
+function drawMain(){
+ const W=$('main').clientWidth;if(!W||errs.length)return;
+ const end=S.time*60,X=t=>8+t/end*(W-16),c=cut()[0],segs=[[0,S.pre-c],...S.temp.map(r=>[r[0]*60,r[1]-c])],vs=segs.map(s=>s[1]),lo=Math.min(...vs)-14,hi=Math.max(...vs)+6,Y=v=>136-(v-lo)/(hi-lo)*88;
+ const H=312,q=step(S.time,W-16,[1,2,5,10,20,30,60]);let h='';
+ for(let m=0;m<=S.time;m+=q){const x=X(m*60);h+=`<line x1="${x}" x2="${x}" y1="28" y2="286" stroke="var(--line)"/>`+(m?(x<W-84||m===S.time?tx(m===S.time?W-8:x,304,`${m}. perc`,m===S.time?'end':'middle','var(--dim)'):''):tx(8,304,'START','start','var(--dim)'))}
+ let d=`M${X(0)} ${Y(vs[0])}`;segs.forEach((s,i)=>{if(i)d+=`V${Y(s[1])}`;d+=`H${X(i+1<segs.length?segs[i+1][0]:end)}`});
+ h+=tx(8,18,'Hőfok','start','var(--hot)',15,700)+`<path d="${d}V136H${X(0)}Z" fill="var(--hot)" opacity=".13"/><path d="${d}" fill="none" stroke="var(--hot)" stroke-width="3"/>`;
+ segs.forEach((s,i)=>{const a=X(s[0]),b=X(i+1<segs.length?segs[i+1][0]:end),y=Y(s[1]);if(b-a>58)h+=tx((a+b)/2,y-8,`${s[1]} °C`,'middle','var(--ink)',15,500);else if(!i)h+=segs[1]&&segs[1][1]>s[1]?tx(a+6,y+17,`${s[1]} °C`,'start','var(--ink)',14,500):tx(b+7,y+(segs[1]&&y+30>Y(segs[1][1])?-6:5),`${s[1]} °C indul`,'start','var(--ink)',14,500)});
+ [['steam','Gőz',60],['fan','Ventilátor áll',60],['flap','Csappantyú nyitva',1]].forEach(([k,n],j)=>{const y=160+j*44,u=k==='flap'?60:1;
+  h+=tx(8,y,n,'start',`var(--${k})`,14,700)+`<rect x="8" y="${y+6}" width="${W-16}" height="16" rx="4" fill="var(--${k})" opacity=".13"/>`;
+  S[k].forEach(r=>{const x=X(r[0]*u);h+=`<rect x="${x}" y="${y+6}" width="${Math.max(3,X((r[0]+len(r))*u)-x)}" height="16" rx="3" fill="var(--${k})"/>`})});
+ h+=`<g id="head"><line y1="24" y2="286" stroke="var(--ink)" stroke-width="2"/><circle cy="24" r="5" fill="var(--ink)"/></g>`;
+ $('main').setAttribute('viewBox',`0 0 ${W} ${H}`);$('main').style.height=H+'px';$('main').innerHTML=h;now()}
+function drawZoom(){
+ const w=win();$('zoomBox').hidden=!w;if(!w||errs.length)return;const W=$('zoom').clientWidth;if(!W)return;
+ $('zoomT').textContent=`Az első ${w} másodperc nagyítva`;const X=t=>8+t/w*(W-16),q=step(w,W-16,[5,10,15,30,60,120,300]);let h='';
+ for(let s=0;s<=w;s+=q){const x=X(s);h+=`<line x1="${x}" x2="${x}" y1="28" y2="122" stroke="var(--line)"/>`;if(!s)h+=tx(8,140,'START','start','var(--dim)');else if(x<W-72||s===w)h+=tx(s===w?W-8:x,140,`${s} mp`,s===w?'end':'middle','var(--dim)')}
+ [['steam','Gőz'],['fan','Ventilátor áll']].forEach(([k,n],j)=>{const y=18+j*52;h+=tx(8,y,n,'start',`var(--${k})`,14,700)+`<rect x="8" y="${y+7}" width="${W-16}" height="22" rx="4" fill="var(--${k})" opacity=".13"/>`;let free=0;
+  S[k].forEach(r=>{const x=X(r[0]),b=Math.max(3,X(r[0]+len(r))-x),s=`${r[0]} mp`,tw=44;h+=`<rect x="${x}" y="${y+7}" width="${b}" height="22" rx="3" fill="var(--${k})"/>`;const nx=S[k][S[k].indexOf(r)+1],lim=nx?X(nx[0]):W-4;if(x+b+5+tw<lim&&x>=free){h+=tx(x+b+5,y+23,s);free=x+b+tw}})});
+ $('zoom').setAttribute('viewBox',`0 0 ${W} 148`);$('zoom').style.height='148px';$('zoom').innerHTML=h}
+function now(){
+ const end=S.time*60,st=inside('steam',T,1),fan=T<end&&!inside('fan',T,1),fl=inside('flap',T,60),p=T/end,W=$('main').clientWidth,hd=$('head');
+ if(hd)hd.setAttribute('transform',`translate(${8+p*(W-16)} 0)`);
+ $('clock').textContent=T>=end?'Kész':mmss(T);$('n-temp').textContent=tempAt(T)+' °C';$('n-steam').textContent=st?'most megy':'nem megy';$('n-fan').textContent=fan?'megy':'áll';$('n-flap').textContent=fl?'nyitva':'zárva';
+ const mix=`color-mix(in srgb,#8a4312 ${Math.round(p*100)}%,#f3d9a4)`,a=fan&&playing?performance.now()/3%360:20;
+ const loaf=(x,y)=>`<path d="M${x} ${y}q2-19 24-19t24 19z" fill="${mix}"/><path d="M${x+13} ${y-7}l5-8M${x+23} ${y-7}l5-8M${x+33} ${y-7}l4-6" stroke="#fff3d6" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>`;
+ const puff=(x,y)=>`<path d="M${x} ${y}q-7-8 0-15t0-15" fill="none" stroke="#e6f5ff" stroke-width="4" stroke-linecap="round"/>`;
+ $('oven').innerHTML=`<rect x="128" y="${fl?2:8}" width="26" height="6" rx="2" fill="var(--flap)" transform="${fl?'rotate(-28 128 8)':''}"/>${fl?`<path d="M138 12q-5-5 0-10M147 12q-5-5 0-10" stroke="var(--dim)" stroke-width="2" fill="none"/>`:''}
+ <rect x="4" y="14" width="192" height="140" rx="9" fill="#3a3431"/><rect x="14" y="24" width="136" height="120" rx="6" fill="#5b1f0c"/><rect x="14" y="24" width="136" height="120" rx="6" fill="#ff8a2a" opacity="${Math.max(.1,Math.min(.75,(tempAt(T)-130)/160))}"/>
+ <g transform="translate(82 84) rotate(${a})" opacity=".4">${[0,60,120,180,240,300].map(r=>`<path d="M0-6q12-12 6-28q-14 4-6 28" fill="#2c1208" transform="rotate(${r})"/>`).join('')}</g>
+ <path d="M18 78H146M18 128H146" stroke="#1f1a18" stroke-width="3"/>${loaf(28,77)+loaf(88,77)+loaf(28,127)+loaf(88,127)}${st?[30,55,82,110,134].map((x,i)=>puff(x,66+i%2*48)).join(''):''}
+ <rect x="157" y="24" width="32" height="20" rx="3" fill="#1a0b09"/><text x="173" y="39" text-anchor="middle" font-size="12" fill="#ff4a36" style="font-family:D7,monospace">${Math.max(0,Math.ceil(S.time-T/60))}</text><circle cx="173" cy="62" r="5" fill="#ff4a36"/><path d="M165 86h16M165 98h16M165 110h16" stroke="#8b807a" stroke-width="4" stroke-linecap="round"/>`;
+ if($('seek').value!=Math.round(T))$('seek').value=T}
+
+function rowsOf(k){const c=K[k];$('r-'+k).innerHTML=S[k].map((r,i)=>`<div class="row" data-k="${k}" data-i="${i}" style="margin-bottom:8px"><label>${c.a}<input type="number" min="0" id="${k}-${i}-0" data-f="0" inputmode="numeric" value="${r[0]??''}"></label><label>${c.b}<input type="number" min="${k==='steam'?.1:1}" ${k==='steam'?'step="0.1" inputmode="decimal"':'inputmode="numeric"'} id="${k}-${i}-1" data-f="1" value="${(k==='flap'?len(r):r[1])??''}" ${r[2]?'disabled':''}></label><button type="button" data-rm aria-label="${i+1}. ${c.n} törlése">×</button>${k==='flap'?`<label class="end"><input type="checkbox" id="flap-${i}-e" data-f="2" ${r[2]?'checked':''}> A sütés végéig</label>`:''}</div>`).join('')||'<p class="dim" style="margin-bottom:8px">Nincs beállítva.</p>';document.querySelector(`[data-add=${k}]`).disabled=S[k].length>=c.max}
+function fields(){for(const i of['name','time','pre','load'])$(i).value=S[i]??'';Object.keys(K).forEach(rowsOf);
+ $('preset').innerHTML='<optgroup label="Minták">'+P.map((p,i)=>`<option value="p${i}"></option>`).join('')+'</optgroup>'+(own.length?'<optgroup label="Saját programok">'+own.map((p,i)=>`<option value="o${i}"></option>`).join('')+'</optgroup>':'');
+ [...$('preset').options].forEach(o=>o.textContent=(o.value[0]==='p'?P:own)[+o.value.slice(1)].name);$('preset').value=sel;$('del').disabled=sel[0]!=='o'}
+function out(){
+ errs=check();$('undo').disabled=!hist.length;
+ $('err').innerHTML=errs.map(e=>`<li>${e[2]}</li>`).join('');$('tip').innerHTML=errs.length?'':tips().map(t=>`<li>${t}</li>`).join('');
+ document.querySelectorAll('.row').forEach(r=>r.classList.toggle('bad',errs.some(e=>e[0]===r.dataset.k&&e[1]==r.dataset.i)));
+ S.flap.forEach((r,i)=>{if(r[2]&&$(`flap-${i}-1`))$(`flap-${i}-1`).value=len(r)});
+ $('copy').disabled=$('play').disabled=$('seek').disabled=!!errs.length;
+ const [c,g]=cut();$('loadT').textContent=c?`A sütő ilyenkor magától ${c} °C-kal lejjebb veszi a hőfokot, és löketenként ${hu(g)} mp-cel kevesebb gőzt ad (gyári értékek). Az ábra már ezt mutatja.`:'';
+ $('rows').innerHTML=errs.some(e=>e[0]==='base')?'':table().map(([a,n,v1,t1,v2,t2,k,i])=>{const sig=v1+v2,d=ticks[a]===sig,w=errs.some(e=>e[0]===k&&e[1]===i),D=s=>s.replace('C','°C');return `<tr class="${d?'done ':''}${i<0&&k?'off ':''}${w?'wrong':''}"><td><input type="checkbox" id="t-${a.slice(3)}" data-c="${a}" data-s="${sig}" ${d?'checked':''} aria-label="${a} kész"></td><td><span class="led">${a}</span><small>${n}</small></td>${w?'<td colspan="2">Előbb javítsd a mezőt.</td>':`<td><span class="led">${D(v1)}</span><small>${t1}</small></td><td>${v2?`<span class="led">${D(v2)}</span><small>${t2}</small>`:''}</td>`}</tr>`}).join('');
+ if(!errs.length){$('seek').max=S.time*60;T=Math.min(T,S.time*60);drawMain();drawZoom()}else stop()}
+const all=()=>{fields();out()},remember=()=>{hist.push(JSON.stringify([S,sel]));if(hist.length>60)hist.shift()};
+function stop(){playing=0;$('play').textContent='Lejátszás'}
+function say(t){$('msg').textContent=t}
+
+let focusSnap=null;
+$('form').addEventListener('focusin',()=>focusSnap=JSON.stringify([S,sel]));
+const snap=()=>{if(focusSnap){hist.push(focusSnap);focusSnap=null}};
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('change',()=>focusSnap=JSON.stringify([S,sel]));
+$('form').addEventListener('input',e=>{const t=e.target,r=t.closest('.row');snap();
+ if(r){const k=r.dataset.k,x=S[k][r.dataset.i];if(t.dataset.f==='2'){x[1]=len(x);x[2]=t.checked;rowsOf(k);$(t.id).focus()}else x[t.dataset.f]=num(t.value)}else S[t.id]=num(t.value);out()});
+$('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.add;
+ if(k){remember();const l=S[k].at(-1),e2=l?l[0]+(k==='temp'?0:len(l)):0;S[k].push(k==='temp'?[l?l[0]+5:1,l?l[1]:S.pre-10]:k==='steam'?[l?Math.ceil(e2)+8:3,l?l[1]:2]:k==='fan'?[l?e2+10:Math.ceil(Math.max(0,...S.steam.map(r=>r[0]+r[1])))+1,30]:[l?e2+1:Math.max(0,S.time-3),l?1:3,!l])}
+ else if('rm'in b.dataset){remember();const r=b.closest('.row');S[r.dataset.k].splice(r.dataset.i,1)}else return;focusSnap=null;all()});
+$('name').addEventListener('input',e=>S.name=e.target.value);
+$('preset').addEventListener('change',e=>{remember();sel=e.target.value;S=copyOf((sel[0]==='p'?P:own)[+sel.slice(1)]);T=0;stop();say('');all()});
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(own));return true}catch{return false}};
+$('save').addEventListener('click',()=>{if(errs.length)return say('Előbb javítsd a hibás mezőket.');S.name=S.name.trim()||'Saját program';let i=own.findIndex(o=>o.name===S.name);if(i<0)i=own.push(0)-1;own[i]=copyOf(S);sel='o'+i;const ok=store();fields();say(ok?`Elmentve: ${S.name}. Csak ebben a böngészőben érhető el.`:'Ez a böngésző nem engedi a mentést. Másold ki az értékeket.')});
+let sure=0;$('del').addEventListener('click',()=>{if(!sure){sure=1;$('del').textContent='Biztosan?';setTimeout(()=>{sure=0;$('del').textContent='Törlés'},3000);return}sure=0;$('del').textContent='Törlés';const n=own.splice(+sel.slice(1),1)[0].name;store();sel='p0';S=copyOf(P[0]);hist=[];say(`Törölve: ${n}.`);all()});
+$('undo').addEventListener('click',()=>{const h=hist.pop();if(h){[S,sel]=JSON.parse(h);if(sel[0]==='o'&&!own[+sel.slice(1)])sel='p0';all()}});
+$('rows').addEventListener('change',e=>{const d=e.target.dataset;if(e.target.checked)ticks[d.c]=d.s;else delete ticks[d.c];e.target.closest('tr').classList.toggle('done',e.target.checked)});
+$('clear').addEventListener('click',()=>{ticks={};out()});
+$('copy').addEventListener('click',async()=>{const s=S.name+'\n'+table().map(r=>`${r[0]}  ${r[1]}: ${r[2].replace('b.---','b---')} (${r[3]})${r[4]?`, ${r[4].replace('C',' °C')}${r[4][0]==='d'?` (${r[5]})`:''}`:''}`).join('\n');try{await navigator.clipboard.writeText(s);$('copy').textContent='Kimásolva'}catch{$('copy').textContent='Nem sikerült'}setTimeout(()=>$('copy').textContent='Értékek másolása',2000)});
+$('seek').addEventListener('input',e=>{stop();T=+e.target.value;now()});
+$('play').addEventListener('click',()=>{if(playing)return stop(),now();const end=S.time*60;if(T>=end)T=0;$('play').textContent='Megállítás';let last=performance.now();const id=playing=last+1;
+ const f=t=>{if(playing!==id)return;const w=win(),dt=Math.max(0,t-last)/1000;last=t;T=Math.min(end,T+dt*(T<w?w/9:(end-w)/11));if(T>=end)stop();now();if(playing)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const ro=new ResizeObserver(()=>{drawMain();drawZoom()});
+const start=d=>{if(d&&d.S){S=d.S;sel=d.sel;ticks=d.ticks||{};if(sel[0]==='o'&&!own[+sel.slice(1)])sel='p0'}all();ro.observe($('main'))};
+start();
+}
+</script></body></html>
