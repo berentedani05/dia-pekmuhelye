@@ -75,14 +75,12 @@ ol{margin:0;padding-left:22px;max-width:70ch;display:grid;gap:6px}
 <section class="band"><div class="in" style="display:grid;gap:14px"><h2>Így írd be</h2><ol>
 <li>Írd fel a program régi értékeit. A sütő legyen bekapcsolva, de ne fusson program.</li><li>A nyilakkal válaszd ki a programot, majd tartsd nyomva az OK-t kb. 10 mp-ig, amíg „Pro” jelenik meg. Az „Edit” feliratnál még ne engedd el.</li><li>A nyilakkal keresd meg a bP számot, és nyomj röviden OK-t. Állítsd be az első értéket.</li><li>Megint OK, állítsd be a második értéket. Megint OK, és visszaértél a bP számhoz.</li><li>Ha minden sor kész, tartsd nyomva az OK-t kb. 3 mp-ig. A „PEnd” jelzi, hogy mentett.</li></ol>
 <p><strong>Ha 60 mp-ig nem nyomsz gombot, a sütő mentés nélkül kilép.</strong> Ha elrontottál valamit, a BE/KI gombbal te is kiléphetsz mentés nélkül.</p>
-<p class="dim">Forrás: DEBAG DiLa kézikönyv, 42–46. oldal és a J függelék. A kovászos kenyér kiinduló javaslat, próbasütéssel kell finomítani.</p></div></section></main>
+<p class="dim">Forrás: DEBAG DiLa kézikönyv, 42–46. oldal. A kovászos kenyér kiinduló javaslat, próbasütéssel kell finomítani.</p></div></section></main>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='dila-programok-v1',copyOf=o=>JSON.parse(JSON.stringify(o));
 const K={temp:{max:3,code:21,a:'Mikortól (perc)',b:'Hány °C',n:'hőfok'},steam:{max:9,code:31,a:'Mikor (mp)',b:'Hossza (mp)',n:'gőzlöket'},fan:{max:2,code:41,a:'Mikortól (mp)',b:'Hossza (mp)',n:'ventilátorszünet'},flap:{max:2,code:51,a:'Mikortól (perc)',b:'Hossza (perc)',n:'csappantyúnyitás'}};
-const fac=(name,time,pre,t,st,fan,fl)=>({name,time,pre,load:3,temp:[[1,t]],steam:[3,10,20,30].slice(0,st).map(s=>[s,1]),fan:fan?[[fan,30]]:[],flap:[[fl,3,true]]});
-const P=[{name:'Kovászos kenyér',time:40,pre:230,load:3,temp:[[1,210],[20,190]],steam:[[3,2],[15,2],[30,2],[45,2]],fan:[[48,30]],flap:[[20,20,true]]},
-fac('Vágott zsemle',18,200,190,4,32,15),fac('Császárzsemle, félig sütött',8,200,190,2,12,5),fac('Baguette, félig sütött',11,195,185,2,12,8),fac('Kenyér, félig sütött',20,190,180,2,12,17),fac('Perec, mélyhűtött',16,200,190,0,0,13),fac('Töltött leveles',21,190,180,1,6,18),fac('Rongyostészta',21,190,180,3,22,18),fac('Pizza',16,195,185,0,0,13),fac('Kalács',15,190,180,0,0,12)];
+const P=[{name:'Kovászos kenyér',time:40,pre:230,load:3,temp:[[1,210],[20,190]],steam:[[3,2],[15,2],[30,2],[45,2]],fan:[[48,30]],flap:[[20,20,true]]}];
 let own=[];try{own=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 let S=copyOf(P[0]),sel='p0',ticks={},T=0,hist=[],playing=0,errs=[];
 const cut=()=>({3:[0,0],2:[10,.1],1:[15,.2]})[S.load];
@@ -162,7 +160,7 @@ function now(){
 
 function rowsOf(k){const c=K[k];$('r-'+k).innerHTML=S[k].map((r,i)=>`<div class="row" data-k="${k}" data-i="${i}" style="margin-bottom:8px"><label>${c.a}<input type="number" min="0" id="${k}-${i}-0" data-f="0" inputmode="numeric" value="${r[0]??''}"></label><label>${c.b}<input type="number" min="${k==='steam'?.1:1}" ${k==='steam'?'step="0.1" inputmode="decimal"':'inputmode="numeric"'} id="${k}-${i}-1" data-f="1" value="${(k==='flap'?len(r):r[1])??''}" ${r[2]?'disabled':''}></label><button type="button" data-rm aria-label="${i+1}. ${c.n} törlése">×</button>${k==='flap'?`<label class="end"><input type="checkbox" id="flap-${i}-e" data-f="2" ${r[2]?'checked':''}> A sütés végéig</label>`:''}</div>`).join('')||'<p class="dim" style="margin-bottom:8px">Nincs beállítva.</p>';document.querySelector(`[data-add=${k}]`).disabled=S[k].length>=c.max}
 function fields(){for(const i of['name','time','pre','load'])$(i).value=S[i]??'';Object.keys(K).forEach(rowsOf);
- $('preset').innerHTML='<optgroup label="Minták">'+P.map((p,i)=>`<option value="p${i}"></option>`).join('')+'</optgroup>'+(own.length?'<optgroup label="Saját programok">'+own.map((p,i)=>`<option value="o${i}"></option>`).join('')+'</optgroup>':'');
+ $('preset').innerHTML='<optgroup label="Kiinduló">'+P.map((p,i)=>`<option value="p${i}"></option>`).join('')+'</optgroup>'+(own.length?'<optgroup label="Saját programok">'+own.map((p,i)=>`<option value="o${i}"></option>`).join('')+'</optgroup>':'');
  [...$('preset').options].forEach(o=>o.textContent=(o.value[0]==='p'?P:own)[+o.value.slice(1)].name);$('preset').value=sel;$('del').disabled=sel[0]!=='o'}
 function out(){
  errs=check();$('undo').disabled=!hist.length;
@@ -200,7 +198,7 @@ $('seek').addEventListener('input',e=>{stop();T=+e.target.value;now()});
 $('play').addEventListener('click',()=>{if(playing)return stop(),now();const end=S.time*60;if(T>=end)T=0;$('play').textContent='Megállítás';let last=performance.now();const id=playing=last+1;
  const f=t=>{if(playing!==id)return;const w=win(),dt=Math.max(0,t-last)/1000;last=t;T=Math.min(end,T+dt*(T<w?w/9:(end-w)/11));if(T>=end)stop();now();if(playing)requestAnimationFrame(f)};requestAnimationFrame(f)});
 const ro=new ResizeObserver(()=>{drawMain();drawZoom()});
-const start=d=>{if(d&&d.S){S=d.S;sel=d.sel;ticks=d.ticks||{};if(sel[0]==='o'&&!own[+sel.slice(1)])sel='p0'}all();ro.observe($('main'))};
+const start=d=>{if(d&&d.S){S=d.S;sel=d.sel;ticks=d.ticks||{};if(!(sel[0]==='p'?P:own)[+sel.slice(1)])sel='p0'}all();ro.observe($('main'))};
 start();
 }
 </script></body></html>
