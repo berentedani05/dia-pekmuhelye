@@ -27,7 +27,9 @@ header .in{display:grid;gap:14px}header label{color:inherit}header input,header 
 <header class="band"><div class="in"><h1>Sütőprogram-tervező</h1>
 <div class="bar"><label>Kiinduló program<select id="preset"></select></label><label>Program neve<input id="name" maxlength="60" autocomplete="off"></label>
 <div class="btns"><button id="save">Mentés</button><button id="del">Törlés</button><button id="undo">Visszavonás</button></div></div>
-<p id="msg" role="status" style="font-size:14px;min-height:21px">A mentett programok csak ebben a böngészőben maradnak meg.</p></div></header>
+<p id="msg" role="status" style="font-size:14px;min-height:21px">A közös programok betöltése…</p></div></header>
+<style>dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);width:min(360px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#0009}dialog form{gap:14px}</style>
+<dialog id="pinBox" aria-labelledby="pinT"><form method="dialog"><h3 id="pinT">Közös PIN a mentéshez</h3><label>PIN<input id="pin" type="password" autocomplete="off" required></label><p class="dim">Ezen az eszközön csak egyszer kell megadni.</p><div class="btns"><button value="ok">Rendben</button><button value="" formnovalidate>Mégse</button></div></form></dialog>
 <style>
 #work{display:grid;gap:28px}.view{display:grid;gap:16px;align-content:start}
 @media(min-width:900px){#work{grid-template-columns:minmax(0,1fr) 400px}.view{position:sticky;top:12px;align-self:start}}
@@ -81,11 +83,16 @@ ol{margin:0;padding-left:22px;max-width:70ch;display:grid;gap:6px}
 const $=i=>document.getElementById(i),KEY='dila-programok-v1',copyOf=o=>JSON.parse(JSON.stringify(o));
 const K={temp:{max:3,code:21,a:'Mikortól (perc)',b:'Hány °C',n:'hőfok'},steam:{max:9,code:31,a:'Mikor (mp)',b:'Hossza (mp)',n:'gőzlöket'},fan:{max:2,code:41,a:'Mikortól (mp)',b:'Hossza (mp)',n:'ventilátorszünet'},flap:{max:2,code:51,a:'Mikortól (perc)',b:'Hossza (perc)',n:'csappantyúnyitás'}};
 const P=[{name:'Kovászos kenyér',time:40,pre:230,load:3,temp:[[1,210],[20,190]],steam:[[3,2],[15,2],[30,2],[45,2]],fan:[[48,30]],flap:[[20,20,true]]}];
-let own=[];try{own=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+const API='https://script.google.com/macros/s/AKfycbyh3CpV2j9DP4nIz-1Naoj9XJFGCUWvSBHqPbSNrXj9XMX_YuEFhMv1gmj2GUgY1vTzqw/exec',KK='dila-kozos-v1',PK='dila-pin-v1';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const bare=p=>({name:p.name,time:p.time,pre:p.pre,load:p.load,...Object.fromEntries(Object.keys(K).map(k=>[k,p[k].map(r=>r[2]?[r[0],len(r,p),true]:[r[0],r[1]])]))});
+const clean=p=>{try{const n=x=>{if(typeof x!=='number'||!isFinite(x))throw 0;return x},o={name:String(p.name),time:n(p.time),pre:n(p.pre),load:[1,2,3].includes(p.load)?p.load:3,v:n(p.v||0)};for(const k in K)o[k]=p[k].slice(0,K[k].max).map(r=>r[2]===true?[n(r[0]),n(r[1]),true]:[n(r[0]),n(r[1])]);return o}catch{return null}};
+let loc=get(KEY,[]),own=loc,seen={},loaded='',busy=false;if(API)own=get(KK,[]).map(clean).filter(Boolean);else loc=[];
+const pick=()=>({p:P,o:own,l:loc})[sel[0]][+sel.slice(1)];
 let S=copyOf(P[0]),sel='p0',ticks={},T=0,hist=[],playing=0,errs=[];
 const cut=()=>({3:[0,0],2:[10,.1],1:[15,.2]})[S.load];
 const num=v=>v===''?null:Number(v),hu=n=>String(n).replace('.',','),pad=n=>String(n).padStart(3,'0');
-const len=r=>r[2]?S.time-r[0]:r[1];
+const len=(r,p=S)=>r[2]?p.time-r[0]:r[1];
 const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 
 function check(){
@@ -160,8 +167,10 @@ function now(){
 
 function rowsOf(k){const c=K[k];$('r-'+k).innerHTML=S[k].map((r,i)=>`<div class="row" data-k="${k}" data-i="${i}" style="margin-bottom:8px"><label>${c.a}<input type="number" min="0" id="${k}-${i}-0" data-f="0" inputmode="numeric" value="${r[0]??''}"></label><label>${c.b}<input type="number" min="${k==='steam'?.1:1}" ${k==='steam'?'step="0.1" inputmode="decimal"':'inputmode="numeric"'} id="${k}-${i}-1" data-f="1" value="${(k==='flap'?len(r):r[1])??''}" ${r[2]?'disabled':''}></label><button type="button" data-rm aria-label="${i+1}. ${c.n} törlése">×</button>${k==='flap'?`<label class="end"><input type="checkbox" id="flap-${i}-e" data-f="2" ${r[2]?'checked':''}> A sütés végéig</label>`:''}</div>`).join('')||'<p class="dim" style="margin-bottom:8px">Nincs beállítva.</p>';document.querySelector(`[data-add=${k}]`).disabled=S[k].length>=c.max}
 function fields(){for(const i of['name','time','pre','load'])$(i).value=S[i]??'';Object.keys(K).forEach(rowsOf);
- $('preset').innerHTML='<optgroup label="Kiinduló">'+P.map((p,i)=>`<option value="p${i}"></option>`).join('')+'</optgroup>'+(own.length?'<optgroup label="Saját programok">'+own.map((p,i)=>`<option value="o${i}"></option>`).join('')+'</optgroup>':'');
- [...$('preset').options].forEach(o=>o.textContent=(o.value[0]==='p'?P:own)[+o.value.slice(1)].name);$('preset').value=sel;$('del').disabled=sel[0]!=='o'}
+ presets()}
+function presets(){const G=[['p','Kiinduló',P],['o',API?'Közös programok':'Saját programok',own],['l','Csak ezen az eszközön',loc]];
+ $('preset').innerHTML=G.filter(g=>g[2].length).map(g=>`<optgroup label="${g[1]}">`+g[2].map((p,i)=>`<option value="${g[0]+i}"></option>`).join('')+'</optgroup>').join('');
+ [...$('preset').options].forEach(o=>o.textContent=({p:P,o:own,l:loc})[o.value[0]][+o.value.slice(1)].name);$('preset').value=sel;$('del').disabled=busy||sel[0]==='p';$('save').disabled=busy}
 function out(){
  errs=check();$('undo').disabled=!hist.length;
  $('err').innerHTML=errs.map(e=>`<li>${e[2]}</li>`).join('');$('tip').innerHTML=errs.length?'':tips().map(t=>`<li>${t}</li>`).join('');
@@ -186,11 +195,39 @@ $('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(k){remember();const l=S[k].at(-1),e2=l?l[0]+(k==='temp'?0:len(l)):0;S[k].push(k==='temp'?[l?l[0]+5:1,l?l[1]:S.pre-10]:k==='steam'?[l?Math.ceil(e2)+8:3,l?l[1]:2]:k==='fan'?[l?e2+10:Math.ceil(Math.max(0,...S.steam.map(r=>r[0]+r[1])))+1,30]:[l?e2+1:Math.max(0,S.time-3),l?1:3,!l])}
  else if('rm'in b.dataset){remember();const r=b.closest('.row');S[r.dataset.k].splice(r.dataset.i,1)}else return;focusSnap=null;all()});
 $('name').addEventListener('input',e=>S.name=e.target.value);
-$('preset').addEventListener('change',e=>{remember();sel=e.target.value;S=copyOf((sel[0]==='p'?P:own)[+sel.slice(1)]);T=0;stop();say('');all()});
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(own));return true}catch{return false}};
-$('save').addEventListener('click',()=>{if(errs.length)return say('Előbb javítsd a hibás mezőket.');S.name=S.name.trim()||'Saját program';let i=own.findIndex(o=>o.name===S.name);if(i<0)i=own.push(0)-1;own[i]=copyOf(S);sel='o'+i;const ok=store();fields();say(ok?`Elmentve: ${S.name}. Csak ebben a böngészőben érhető el.`:'Ez a böngésző nem engedi a mentést. Másold ki az értékeket.')});
-let sure=0;$('del').addEventListener('click',()=>{if(!sure){sure=1;$('del').textContent='Biztosan?';setTimeout(()=>{sure=0;$('del').textContent='Törlés'},3000);return}sure=0;$('del').textContent='Törlés';const n=own.splice(+sel.slice(1),1)[0].name;store();sel='p0';S=copyOf(P[0]);hist=[];say(`Törölve: ${n}.`);all()});
-$('undo').addEventListener('click',()=>{const h=hist.pop();if(h){[S,sel]=JSON.parse(h);if(sel[0]==='o'&&!own[+sel.slice(1)])sel='p0';all()}});
+$('preset').addEventListener('change',e=>{remember();sel=e.target.value;open();stop();say('');all()});
+function open(){S=copyOf(pick());T=0;if(sel[0]==='o'&&API)seen[S.name]=S.v;delete S.v;loaded=JSON.stringify(bare(S))}
+function askPin(){return new Promise(ok=>{const d=$('pinBox');$('pin').value='';d.returnValue='';d.onclose=()=>ok(d.returnValue==='ok'?$('pin').value.trim():'');d.showModal();$('pin').focus()})}
+async function post(muvelet,d){
+ const pin=get(PK,'')||await askPin();if(!pin){say('Nem történt változás, a PIN hiányzik.');return null}
+ busy=true;presets();say('Küldés a közös listába…');
+ try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({pin,muvelet,...d}),signal:AbortSignal.timeout(30000)})).json();
+  if(r.kod==='pin'){put(PK,'');say('Hibás PIN, nem történt változás. Próbáld újra.');return null}
+  if(!r.ok&&r.kod!=='utkozes'){say(r.hiba||'Nem sikerült.');return null}
+  put(PK,pin);return r}
+ catch{say('Nem jött válasz a közös listától. Ellenőrizd a netet, és próbáld újra.');return null}
+ finally{busy=false;presets()}}
+function setList(a){
+ const cur=sel[0]==='o'&&own[+sel.slice(1)]?.name;own=a.map(clean).filter(Boolean);put(KK,own);if(!cur)return presets();
+ const i=own.findIndex(o=>o.name===cur);sel=i<0?'p0':'o'+i;
+ if(i>=0&&own[i].v!==seen[cur]&&JSON.stringify(bare(S))===loaded){open();stop();return all()}presets()}
+async function refresh(){if(!API||busy)return;try{const r=await(await fetch(API,{signal:AbortSignal.timeout(30000)})).json();if(!r.ok)throw 0;if(busy)return;setList(r.programok);if(!sure)say('A közös programok frissek. Amit elmentesz, a másik telefonon is megjelenik.')}catch{say('A közös lista most nem érhető el. A legutóbb letöltött programokat látod.')}}
+$('save').addEventListener('click',async()=>{
+ if(busy)return;if(errs.length)return say('Előbb javítsd a hibás mezőket.');
+ S.name=S.name.trim().replace(/^[=+\-@'\s]+/,'').slice(0,60).trim()||'Saját program';$('name').value=S.name;const d=bare(S);
+ if(!API){let i=own.findIndex(o=>o.name===d.name);if(i<0)i=own.push(0)-1;own[i]=d;sel='o'+i;const ok=put(KEY,own);fields();return say(ok?`Elmentve: ${d.name}. Csak ebben a böngészőben érhető el.`:'Ez a böngésző nem engedi a mentést. Másold ki az értékeket.')}
+ const r=await post('ment',{adat:d,alap:seen[d.name]||0});if(!r)return;
+ if(r.kod==='utkozes'){setList(r.programok);seen[d.name]=r.v;return say(`Már van „${d.name}” nevű program, vagy közben módosították. Adj másik nevet, vagy nyomd meg újra a Mentést, ha felülírod.`)}
+ seen[d.name]=r.v;loaded=JSON.stringify(d);if(loc.some(o=>o.name===d.name)){loc=loc.filter(o=>o.name!==d.name);put(KEY,loc)}
+ sel='p0';setList(r.programok);sel='o'+own.findIndex(o=>o.name===d.name);presets();say(`Elmentve a közös listába: ${d.name}.`)});
+let sure=0;const calm=()=>{clearTimeout(sure);sure=0;$('del').textContent='Törlés'};
+$('del').addEventListener('click',async()=>{
+ if(busy||sel[0]==='p')return;if(!sure){$('del').textContent='Biztosan?';sure=setTimeout(calm,3000);return}calm();const n=pick().name;
+ if(sel[0]==='o'&&API){const r=await post('torol',{nev:n,alap:seen[n]||0});if(!r)return;if(r.kod==='utkozes'){setList(r.programok);return say('Közben módosították ezt a programot, ezért nem töröltem. Nézd meg, és próbáld újra.')}sel='p0';setList(r.programok)}
+ else{const a=sel[0]==='o'?own:loc;a.splice(+sel.slice(1),1);put(KEY,a);sel='p0'}
+ open();hist=[];say(`Törölve: ${n}.`);all()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+$('undo').addEventListener('click',()=>{const h=hist.pop();if(h){[S,sel]=JSON.parse(h);if(!pick())sel='p0';all()}});
 $('rows').addEventListener('change',e=>{const d=e.target.dataset;if(e.target.checked)ticks[d.c]=d.s;else delete ticks[d.c];e.target.closest('tr').classList.toggle('done',e.target.checked)});
 $('clear').addEventListener('click',()=>{ticks={};out()});
 $('copy').addEventListener('click',async()=>{const s=S.name+'\n'+table().map(r=>`${r[0]}  ${r[1]}: ${r[2].replace('b.---','b---')} (${r[3]})${r[4]?`, ${r[4].replace('C',' °C')}${r[4][0]==='d'?` (${r[5]})`:''}`:''}`).join('\n');try{await navigator.clipboard.writeText(s);$('copy').textContent='Kimásolva'}catch{$('copy').textContent='Nem sikerült'}setTimeout(()=>$('copy').textContent='Értékek másolása',2000)});
@@ -198,7 +235,7 @@ $('seek').addEventListener('input',e=>{stop();T=+e.target.value;now()});
 $('play').addEventListener('click',()=>{if(playing)return stop(),now();const end=S.time*60;if(T>=end)T=0;$('play').textContent='Megállítás';let last=performance.now();const id=playing=last+1;
  const f=t=>{if(playing!==id)return;const w=win(),dt=Math.max(0,t-last)/1000;last=t;T=Math.min(end,T+dt*(T<w?w/9:(end-w)/11));if(T>=end)stop();now();if(playing)requestAnimationFrame(f)};requestAnimationFrame(f)});
 const ro=new ResizeObserver(()=>{drawMain();drawZoom()});
-const start=d=>{if(d&&d.S){S=d.S;sel=d.sel;ticks=d.ticks||{};if(!(sel[0]==='p'?P:own)[+sel.slice(1)])sel='p0'}all();ro.observe($('main'))};
+const start=d=>{if(d&&d.S){S=d.S;sel=d.sel;ticks=d.ticks||{};if(!pick())sel='p0'}all();ro.observe($('main'));refresh()};
 start();
 }
 </script></body></html>
